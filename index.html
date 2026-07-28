@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSphere - Discover Amazing Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="index.php" class="logo">
+                    <span class="logo-icon">🎉</span>
+                    <span class="logo-text">EventSphere</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.php" class="active">Home</a></li>
+                    <li><a href="pages/events.php">Events</a></li>
+                    <li><a href="pages/login.php">Login</a></li>
+                    <li><a href="pages/register.php" class="btn btn-primary">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <div class="container">
+                <h1>Welcome to EventSphere</h1>
+                <p>Discover, book, and enjoy amazing events with a smooth and modern experience.</p>
+                <div class="welcome-buttons">
+                    <a href="pages/register.php" class="btn btn-primary">Get Started</a>
+                    <a href="pages/events.php" class="btn btn-outline">Browse Events</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose EventSphere?</h2>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3><i class="fas fa-calendar-check"></i> Easy Booking</h3>
+                        <p>Reserve your favorite events in just a few steps.</p>
+                    </div>
+                    <div class="feature">
+                        <h3><i class="fas fa-utensils"></i> Food Customization</h3>
+                        <p>Order food and drinks online while booking your ticket.</p>
+                    </div>
+                    <div class="feature">
+                        <h3><i class="fas fa-credit-card"></i> Secure Payments</h3>
+                        <p>Handle payments safely with a trusted checkout flow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+            color: var(--primary-color);
+        }
+        
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #E9ECEF;
+        }
+        
+        .event-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons .btn {
+                min-width: 150px;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</body>
+</html>

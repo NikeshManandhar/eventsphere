@@ -1,0 +1,20 @@
+<?php
+
+$conn = null;
+
+try {
+    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+
+    if ($conn->connect_error) {
+        throw new Exception("Database connection failed: " . $conn->connect_error);
+    }
+
+    $conn->set_charset("utf8");
+} catch (Exception $e) {
+    $conn = null;
+}
+
+function isDatabaseAvailable($connection)
+{
+    return $connection instanceof mysqli && !$connection->connect_error;
+}
