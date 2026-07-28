@@ -159,12 +159,6 @@ object-fit:cover;
 
 <td>
 
-<?= htmlspecialchars($user['phone']) ?>
-
-</td>
-
-<td>
-
 <?php
 
 if($user['role']=="admin"){

@@ -39,17 +39,15 @@ $type = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $category_id = (int)$_POST['category_id'];
-    $title = trim($_POST['title']);
-    $description = trim($_POST['description']);
-    $venue = trim($_POST['venue']);
-    $event_datetime = $_POST['event_datetime'];
-    $price = (float)$_POST['price'];
-    $total_seats = (int)$_POST['total_seats'];
-
-    // Keep available seats within total seats
-    $available_seats = min((int)$event['available_seats'], $total_seats);
-
+ $category_id = (int)$_POST['category_id'];
+$title = trim($_POST['title']);
+$description = trim($_POST['description']);
+$venue = trim($_POST['venue']);
+$location = trim($_POST['location']);
+$event_date = $_POST['event_date'];
+$event_time = $_POST['event_time'];
+$price = (float)$_POST['price'];
+$capacity = (int)$_POST['capacity'];
     $image = $event['image'];
 
     // Upload new image
@@ -81,32 +79,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
     $stmt = $conn->prepare("
-    UPDATE events
-    SET
-    category_id=?,
-    title=?,
-    description=?,
-    venue=?,
-    event_datetime=?,
-    price=?,
-    total_seats=?,
-    available_seats=?,
-    image=?,
-    updated_at=NOW()
-    WHERE id=?
+    \UPDATE events
+SET
+category_id=?,
+title=?,
+description=?,
+venue=?,
+location=?,
+event_date=?,
+event_time=?,
+price=?,
+capacity=?,
+image=?
+WHERE id=?
 ");
     $stmt->bind_param(
-    "issssdiisi",
-    $category_id,
-    $title,
-    $description,
-    $venue,
-    $event_datetime,
-    $price,
-    $total_seats,
-    $available_seats,
-    $image,
-    $id
+"issssssdisi",
+$category_id,
+$title,
+$description,
+$venue,
+$location,
+$event_date,
+$event_time,
+$price,
+$capacity,
+$image,
+$id
 );
     if ($stmt->execute()) {
 
@@ -205,15 +204,41 @@ required>
 </div>
 
 <div class="form-group">
+<div class="form-group">
 
-<label>Date & Time</label>
+<label>Location</label>
 
 <input
-type="datetime-local"
-name="event_datetime"
-value="<?= date('Y-m-d\TH:i', strtotime($event['event_datetime'])) ?>"
+type="text"
+name="location"
+value="<?= htmlspecialchars($event['location']) ?>"
 required>
 
+</div>
+
+<div class="form-group">
+
+<label>Event Date</label>
+
+<input
+type="date"
+name="event_date"
+value="<?= $event['event_date'] ?>"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Event Time</label>
+
+<input
+type="time"
+name="event_time"
+value="<?= $event['event_time'] ?>"
+required>
+
+</div>
 </div>
 
 <div class="form-group">
@@ -231,12 +256,12 @@ required>
 
 <div class="form-group">
 
-<label>Total Seats</label>
+<label>Capacity</label>
 
 <input
 type="number"
-name="total_seats"
-value="<?= $event['total_seats'] ?>"
+name="capacity"
+value="<?= $event['capacity'] ?>"
 required>
 
 </div>

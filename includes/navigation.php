@@ -1,120 +1,95 @@
 <?php
-$currentPage = basename($_SERVER['PHP_SELF']);
+$current = basename($_SERVER['PHP_SELF']);
 ?>
 
 <header class="header">
 
     <div class="container">
 
-        <nav class="navbar" aria-label="Primary navigation">
+        <nav class="navbar">
 
             <!-- Logo -->
-
-            <a href="<?= SITE_URL ?>index.php" class="logo">
-
-                <span class="logo-icon"></span>
-
-                <span class="logo-text">
-                    <?= SITE_NAME ?>
-                </span>
-
-            </a>
-
-            <!-- Mobile Menu Button -->
-
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
-
-                ☰
-
+         <a href="<?= SITE_URL ?>index.php" class="logo">
+    <img
+        src="<?= SITE_URL ?>assets/images/logo1.png"
+        class="logo-img"
+        alt="EventSphere">
+     </a>
+   <!-- Mobile Menu -->
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
             </button>
 
             <!-- Navigation -->
-
             <ul class="nav-links" id="navLinks">
 
                 <li>
-
                     <a href="<?= SITE_URL ?>index.php"
-                       class="<?= $currentPage == 'index.php' ? 'active' : '' ?>">
-
+                       class="<?= ($current == 'index.php') ? 'active' : '' ?>">
                         Home
-
                     </a>
-
                 </li>
 
                 <li>
-
                     <a href="<?= SITE_URL ?>pages/events.php"
-                       class="<?= $currentPage == 'events.php' ? 'active' : '' ?>">
-
+                       class="<?= ($current == 'events.php') ? 'active' : '' ?>">
                         Events
-
-                    </a>
-
-                </li>
-
-                
-                <li>
-
-                    <a href="<?= SITE_URL ?>pages/about.php"
-                       class="<?= $currentPage == 'about.php' ? 'active' : '' ?>">
-
-                        About
-
                     </a>
                 </li>
+
                 <li>
+                    <a href="<?= SITE_URL ?>pages/packages.php"
+                       class="<?= ($current == 'packages.php') ? 'active' : '' ?>">
+                        Packages
+                    </a>
+                </li>
+
+                <li>
+
                     <a href="<?= SITE_URL ?>pages/contact.php"
-            class="<?= $currentPage == 'contact.php' ? 'active' : '' ?>">
-        Contact
-    </a>
-</li>
+                       class="<?= ($current == 'contact.php') ? 'active' : '' ?>">
+                        Contact
+                    </a>
+                </li>
 
-</ul>
-            <!-- Authentication -->
+            </ul>
 
+            <!-- Right Buttons -->
             <div class="nav-buttons">
 
-                <?php if (isLoggedIn()) : ?>
+                <?php if (isLoggedIn()): ?>
 
-                    <?php if (isAdmin()) : ?>
+                    <?php if (isAdmin()): ?>
 
                         <a href="<?= SITE_URL ?>dashboard/admin/index.php"
-                           class="btn btn-primary">
-
-                            Admin
-
+                           class="btn btn-outline">
+                            Dashboard
                         </a>
 
-                    <?php else : ?>
+                    <?php else: ?>
 
                         <a href="<?= SITE_URL ?>dashboard/user/index.php"
-                           class="btn btn-primary">
-
+                           class="btn btn-outline">
                             Dashboard
-
                         </a>
 
                     <?php endif; ?>
 
-                    <a href="<?= SITE_URL ?>pages/logout.php" class="btn btn-outline">
+                    <a href="<?= SITE_URL ?>pages/logout.php"
+                       class="btn btn-primary">
                         Logout
                     </a>
-                <?php else : ?>
+
+                <?php else: ?>
 
                     <a href="<?= SITE_URL ?>pages/login.php"
                        class="btn btn-outline">
-
                         Login
-
                     </a>
 
                     <a href="<?= SITE_URL ?>pages/register.php"
                        class="btn btn-primary">
-
                         Register
-
                     </a>
 
                 <?php endif; ?>
@@ -126,3 +101,18 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     </div>
 
 </header>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+        });
+    }
+
+});
+</script>

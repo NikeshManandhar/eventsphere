@@ -212,6 +212,7 @@ Login
 </div>
 
 </div>
+<script src="../assets/js/validation.js"></script>
 
 </section>
 

@@ -52,7 +52,11 @@ if ($conn) {
 }
 
 if ($conn) {
-    $result = $conn->query("SELECT COUNT(*) AS total FROM events");
+    $result = $conn->query("
+    SELECT COUNT(*) AS total
+    FROM events
+    WHERE status='Active'
+");
     if ($result && $result->num_rows > 0) {
         $upcomingEvents = $result->fetch_assoc()['total'];
     }
@@ -105,7 +109,7 @@ Quick Actions
 <div class="feature-grid">
 
 <div class="feature">
-<h3>🎉 Browse Events</h3>
+<h3>Browse Events</h3>
 <p>Explore upcoming events.</p>
 <a href="../../pages/events.php" class="btn btn-primary">View Events</a>
 </div>
@@ -115,7 +119,19 @@ Quick Actions
 <p>View your booked events.</p>
 <a href="my-bookings.php" class="btn btn-primary">Bookings</a>
 </div>
+<div class="feature">
 
+<h3>💳 Payment</h3>
+
+<p>Complete payment for pending bookings.</p>
+
+<a href="my-bookings.php" class="btn btn-primary">
+
+Pay Now
+
+</a>
+
+</div>
 <div class="feature">
 <h3>👤 My Profile</h3>
 <p>Update your personal details.</p>
@@ -141,30 +157,27 @@ Recent Bookings
 <table class="dashboard-table">
 
 <tr>
-
-<th>Event</th>
-
-<th>Date</th>
-
-<th>Status</th>
-
+    <th>Event</th>
+    <th>Date</th>
+    <th>Booking</th>
+    <th>Payment</th>
+    <th>Action</th>
 </tr>
-
 <?php
-
 $stmt = $conn->prepare("
 SELECT
+b.id AS booking_id,
 e.title,
-e.event_datetime,
-b.status
+e.event_date,
+b.booking_status,
+b.payment_status
 FROM bookings b
 JOIN events e
-ON b.event_id=e.id
-WHERE b.user_id=?
+ON b.event_id = e.id
+WHERE b.user_id = ?
 ORDER BY b.id DESC
 LIMIT 5
 ");
-
 $stmt->bind_param("i",$userId);
 $stmt->execute();
 $bookings = $stmt->get_result();
@@ -179,10 +192,30 @@ while($row=$bookings->fetch_assoc()){
 
 <td><?= htmlspecialchars($row['title']) ?></td>
 
-<td><?= date("d M Y",strtotime($row['event_datetime'])) ?></td>
+<td><?= date("d M Y",strtotime($row['event_date'])) ?></td>
 
-<td><?= htmlspecialchars($row['status']) ?></td>
+<td><?= htmlspecialchars($row['booking_status']) ?></td>
+<td>
+<?php if($row['payment_status'] == "Paid"){ ?>
+    <span style="color:green;font-weight:bold;">Paid</span>
+<?php } else { ?>
+    <span style="color:red;font-weight:bold;">Pending</span>
+<?php } ?>
+</td>
 
+<td>
+<?php if($row['payment_status'] == "Pending"){ ?>
+
+<a href="../../pages/payment.php?id=<?= $row['booking_id']; ?>" class="btn btn-success">
+    Pay Now
+</a>
+
+<?php } else { ?>
+
+<span style="color:green;">Completed</span>
+
+<?php } ?>
+</td>
 </tr>
 
 <?php
@@ -195,7 +228,7 @@ while($row=$bookings->fetch_assoc()){
 
 <tr>
 
-<td colspan="3">
+<td colspan="5">
 
 No bookings found.
 

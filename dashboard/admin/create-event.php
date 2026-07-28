@@ -21,15 +21,13 @@ $type = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $title = trim($_POST['title']);
-    $description = trim($_POST['description']);
     $venue = trim($_POST['venue']);
-    $event_datetime = $_POST['event_datetime'];
-    $price = $_POST['price'];
-    $category_id = $_POST['category_id'];
-    $total_seats = (int)$_POST['total_seats'];
-    $available_seats = $total_seats;
-
+$location = trim($_POST['location']);
+$event_date = $_POST['event_date'];
+$event_time = $_POST['event_time'];
+$price = $_POST['price'];
+$category_id = $_POST['category_id'];
+$capacity = (int)$_POST['capacity'];
     $image = "";
 
     // Upload Image
@@ -66,31 +64,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($message == "") {
 
 $stmt = $conn->prepare("
-    INSERT INTO events (
-        category_id,
-        title,
-        description,
-        venue,
-        event_datetime,
-        price,
-        total_seats,
-        available_seats,
-        image
-    )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+   INSERT INTO events (
+    category_id,
+    title,
+    description,
+    venue,
+    location,
+    event_date,
+    event_time,
+    price,
+    capacity,
+    image
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ");
-   $stmt->bind_param(
-    "issssdiis",
+    $stmt->bind_param(
+    "issssssdis",
     $category_id,
     $title,
     $description,
     $venue,
-    $event_datetime,
+    $location,
+    $event_date,
+    $event_time,
     $price,
-    $total_seats,
-    $available_seats,
+    $capacity,
     $image
-);     if ($stmt->execute()) {
+);
+    if ($stmt->execute()) {
 
             header("Location: events.php");
             exit();
@@ -185,13 +186,20 @@ required>
 
 <div class="form-group">
 
-<label>Event Date & Time</label>
+<div class="form-group">
+    <label>Location</label>
+    <input type="text" name="location" required>
+</div>
 
-<input
-type="datetime-local"
-name="event_datetime"
-required>
+<div class="form-group">
+    <label>Event Date</label>
+    <input type="date" name="event_date" required>
+</div>
 
+<div class="form-group">
+    <label>Event Time</label>
+    <input type="time" name="event_time" required>
+</div>
 </div>
 
 <div class="form-group">
@@ -209,11 +217,11 @@ required>
 
 <div class="form-group">
 
-<label>Total Seats</label>
+<label>Capacity</label>
 
 <input
 type="number"
-name="total_seats"
+name="capacity"
 min="1"
 required>
 

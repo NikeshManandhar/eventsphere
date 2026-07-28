@@ -3,11 +3,9 @@ require_once '../config.php';
 require_once '../includes/session.php';
 require_once '../includes/functions.php';
 require_once '../includes/db_connect.php';
-
 $search = "";
-
 // Base query
-$sql = "SELECT * FROM events WHERE status = 'active'";
+$sql = "SELECT * FROM events WHERE status = 'Active'";
 
 // Search
 if (isset($_GET['search']) && trim($_GET['search']) != "") {
@@ -39,24 +37,8 @@ include '../includes/header.php';
 <section class="page-header">
     <div class="container">
         <h1>Events</h1>
-        <p>Browse and book upcoming events.</p>
     </div>
 </section>
-
-<section class="section">
-    <div class="container">
-
-        <form class="search-form" method="GET">
-            <input
-                type="text"
-                name="search"
-                placeholder="Search events..."
-                value="<?= htmlspecialchars($search); ?>">
-
-            <button type="submit" class="btn btn-primary">
-                Search
-            </button>
-        </form>
 
         <div class="event-grid">
 
@@ -81,12 +63,14 @@ include '../includes/header.php';
                             <p>
                                 <?= htmlspecialchars(substr($event['description'], 0, 90)); ?>...
                             </p>
-
                             <p>
-                                <strong>📍 Venue:</strong>
+                                <strong>🏢 Venue:</strong>
                                 <?= htmlspecialchars($event['venue']); ?>
                             </p>
-
+                            <p>
+                                <strong>📍 Location:</strong>
+                                <?= htmlspecialchars($event['location']); ?>
+                            </p>
                             <?php if (!empty($event['event_date'])): ?>
                                 <p>
                                     <strong>📅 Date:</strong>
@@ -105,17 +89,15 @@ include '../includes/header.php';
                                 </p>
                             <?php endif; ?>
 
-                            <?php if (isset($event['available_seats'])): ?>
+                            <?php if (isset($event['capacity'])): ?>
                                 <p>
-                                    <strong>🎟 Available Seats:</strong>
-                                    <?= (int)$event['available_seats']; ?>
+                                    <strong>🎟 Capacity:</strong>
+                                    <?= (int)$event['capacity']; ?>
                                 </p>
-                            <?php endif; ?>
-
-                            <a href="event-details.php?id=<?= $event['id']; ?>" class="btn btn-primary">
-                                Book Now
-                            </a>
-
+                                <?php endif; ?>
+                            <a href="event-details.php?id=<?= $event['id'] ?>" class="btn btn-primary">
+    View Event
+</a>
                         </div>
 
                     </div>

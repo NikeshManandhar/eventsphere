@@ -14,21 +14,6 @@ if (!isAdmin()) {
     header("Location: ../user/index.php");
     exit();
 }
-
-// Delete Event
-if (isset($_GET['delete'])) {
-
-    $id = (int)$_GET['delete'];
-
-    $stmt = $conn->prepare("DELETE FROM events WHERE id=?");
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
-    $stmt->close();
-
-    header("Location: events.php");
-    exit();
-}
-
 // Search
 $search = "";
 
@@ -43,7 +28,7 @@ if ($search != "") {
         FROM events
         WHERE title LIKE ?
         OR venue LIKE ?
-        ORDER BY event_datetime DESC
+        ORDER BY event_date DESC
     ");
 
     $like = "%$search%";
@@ -55,7 +40,7 @@ if ($search != "") {
     $stmt = $conn->prepare("
         SELECT *
         FROM events
-        ORDER BY event_datetime DESC
+        ORDER BY event_date DESC
     ");
 }
 
@@ -152,13 +137,13 @@ border-radius:8px;
 
 <td>
 
-<?= htmlspecialchars($event['venue']) ?>
+<?= htmlspecialchars($event['location']) ?>
 
 </td>
 
 <td>
 
-<?= date("d M Y",strtotime($event['event_datetime'])) ?>
+<?= date("d M Y",strtotime($event['event_date'])) ?>
 
 </td>
 
@@ -178,14 +163,11 @@ Edit
 
 </a>
 <a
-href="delete-event.php?id=<?= $event['id'] ?>"
-class="btn btn-danger"
-onclick="return confirm('Are you sure you want to delete this event?');">
-
-Delete
-
+    href="?delete=<?= $event['id'] ?>"
+    class="btn btn-danger"
+    onclick="return confirm('Are you sure you want to delete this event?');">
+    Delete
 </a>
-
 </td>
 
 </tr>

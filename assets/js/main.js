@@ -73,3 +73,77 @@ if(profileImage){
     });
 
 }
+/* =============================
+   Mobile Navigation
+============================= */
+
+const menuBtn = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav-links");
+
+if(menuBtn){
+
+    menuBtn.addEventListener("click",()=>{
+
+        nav.classList.toggle("show");
+
+    });
+
+}
+
+
+/* =============================
+   Scroll To Top Button
+============================= */
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+
+    if(window.scrollY>300){
+
+        topBtn.classList.add("show");
+
+    }else{
+
+        topBtn.classList.remove("show");
+
+    }
+
+});
+
+topBtn.onclick=function(){
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+};
+
+
+/* =============================
+   Fade Animation
+============================= */
+
+const observer=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("fade-up");
+
+        }
+
+    });
+
+});
+
+document.querySelectorAll(".event-card,.feature-card,.food-card,.package-card,.step-card,.testimonial,.stat-card").forEach(el=>{
+
+    observer.observe(el);
+
+});
