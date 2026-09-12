@@ -1,0 +1,65 @@
+/* Admin stylesheet placeholder. */
+
+/* Food menu: Venue -> Event -> Food dependent controls */
+.food-manager-card .form-help {
+    display: block;
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.food-manager-card select:disabled,
+.food-filter-form select:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    background: #f3f4f6;
+}
+
+.food-filter-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr) auto auto;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 22px;
+}
+
+.food-filter-form .form-group {
+    margin: 0;
+}
+
+.checkbox-row {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 600;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.food-table-image {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.btn-small {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 850px) {
+    .food-filter-form {
+        grid-template-columns: 1fr;
+    }
+}

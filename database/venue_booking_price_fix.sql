@@ -1,0 +1,2 @@
+-- DEPRECATED
+-- Use database/eventsphere_final.sql as the single canonical database for EventSphere.
