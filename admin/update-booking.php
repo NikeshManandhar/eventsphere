@@ -174,7 +174,7 @@ if ($status === 'Cancelled') {
 |
 | An admin cannot manually confirm an unpaid booking.
 |
-| Khalti/eSewa:
+| eSewa:
 |   Payment callback must verify payment first.
 |
 | Cash:
@@ -228,6 +228,8 @@ if ($status === 'Confirmed') {
         WHERE id = ?
 
         AND payment_status = 'Paid'
+
+        AND booking_status IN ('Pending','Payment Required')
 
     ");
 

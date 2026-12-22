@@ -47,7 +47,7 @@ $stmt = $conn->prepare("
 
         booking_status = 'Confirmed',
 
-        payment_method = 'cash',
+        payment_method = 'Cash / Pay at Venue',
 
         transaction_id =
             CONCAT(
@@ -57,7 +57,9 @@ $stmt = $conn->prepare("
 
     WHERE id = ?
 
-      AND payment_method = 'cash'
+      AND payment_method = 'Cash / Pay at Venue'
+
+      AND booking_status = 'Payment Required'
 
       AND payment_status = 'Pending'
 
@@ -71,7 +73,13 @@ $stmt->bind_param(
 
 
 $stmt->execute();
+$confirmed = $stmt->affected_rows === 1;
 $stmt->close();
+
+if (!$confirmed) {
+    header('Location: bookings.php?msg=error');
+    exit();
+}
 
 $detailsStmt = $conn->prepare("SELECT user_id, total_amount, booking_reference FROM bookings WHERE id = ? LIMIT 1");
 $detailsStmt->bind_param('i', $bookingId);
@@ -79,7 +87,7 @@ $detailsStmt->execute();
 $details = $detailsStmt->get_result()->fetch_assoc();
 $detailsStmt->close();
 if ($details) {
-    upsert_payment_record($conn, $bookingId, (int)$details['user_id'], (float)$details['total_amount'], 'cash', 'Paid', 'CASH-CONFIRMED-' . $details['booking_reference']);
+    upsert_payment_record($conn, $bookingId, (int)$details['user_id'], (float)$details['total_amount'], 'Cash / Pay at Venue', 'Paid', 'CASH-CONFIRMED-' . $details['booking_reference']);
 }
 
 header(

@@ -398,7 +398,7 @@ $stmt = $conn->prepare("
 
     SET
 
-        payment_method = 'esewa',
+        payment_method = 'eSewa',
 
         payment_status = 'Paid',
 
@@ -429,7 +429,7 @@ upsert_payment_record(
     $bookingId,
     $userId,
     $expectedAmount,
-    'esewa',
+    'eSewa',
     'Paid',
     $transactionCode,
     json_encode($verification, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)

@@ -121,7 +121,7 @@ $result = $conn->query($sql);
 
 
 include '../includes/header.php';
-include 'navbar.php';
+
 
 ?>
 
@@ -237,9 +237,6 @@ include 'navbar.php';
     color: #795548;
 }
 
-.method-khalti {
-    color: #5d2e91;
-}
 
 .method-esewa {
     color: #00843d;
@@ -515,19 +512,13 @@ $paymentMethod =
 ?>
 
 
-<?php if ($paymentMethod === 'khalti'): ?>
-
-<span class="method method-khalti">
-    🟣 Khalti
-</span>
-
-<?php elseif ($paymentMethod === 'esewa'): ?>
+<?php if ($paymentMethod === 'esewa'): ?>
 
 <span class="method method-esewa">
     🟢 eSewa
 </span>
 
-<?php elseif ($paymentMethod === 'cash'): ?>
+<?php elseif (in_array($paymentMethod, ['cash', 'cash / pay at venue'], true)): ?>
 
 <span class="method method-cash">
     💵 Cash
@@ -700,147 +691,87 @@ Pending
 ================================================= -->
 
 <td>
-
 <div class="booking-actions">
 
-
 <?php
+$finalAmount = $row['final_amount'];
+$hasFinalAmount = $finalAmount !== null && (float)$finalAmount >= 0;
 
 /*
-|--------------------------------------------------------------------------
-| CASH PAYMENT
-|--------------------------------------------------------------------------
-|
-| Cash remains Pending until admin confirms
-| that money was actually received.
-|
-*/
-
-if (
-
-    $paymentMethod === 'cash'
-
-    &&
-
-    $paymentStatus === 'pending'
-
-    &&
-
-    $bookingStatus !== 'cancelled'
-
-):
-
+ * WORKFLOW:
+ * Pending -> Admin Review / Set Final Amount
+ * Payment Required -> Customer pays
+ * Paid -> Admin confirms (manual methods) OR gateway callback confirms
+ * Confirmed -> complete
+ */
 ?>
 
+<?php if ($bookingStatus === 'pending'): ?>
 
-<form method="POST" action="confirm-cash.php" style="display:inline;">
-<input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-<input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
-<button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Confirm that cash payment has been received?');">💵 Confirm Cash</button>
-</form>
+    <div style="width:100%;margin-bottom:6px;">
+        <strong style="font-size:12px;">Admin Review</strong>
+    </div>
 
+    <form method="POST" action="set-final-amount.php" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+        <input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
+        <input type="number" name="final_amount" min="0" step="0.01" required
+               value="<?= $hasFinalAmount ? htmlspecialchars(number_format((float)$finalAmount, 2, '.', '')) : htmlspecialchars(number_format((float)$row['estimated_amount'], 2, '.', '')) ?>"
+               style="width:125px;padding:7px;border:1px solid #ccc;border-radius:6px;"
+               aria-label="Final amount">
+        <button type="submit" class="btn btn-primary btn-sm"
+                onclick="return confirm('Set this final amount and send the booking to payment?');">
+            💰 Set Final Amount
+        </button>
+    </form>
+
+<?php elseif ($bookingStatus === 'payment required'): ?>
+
+    <span class="status-badge booking-pending" style="margin-bottom:6px;">Waiting for Customer Payment</span>
+    <?php if ($hasFinalAmount): ?>
+        <small style="display:block;width:100%;margin-bottom:5px;">Final: <strong>Rs. <?= number_format((float)$finalAmount, 2) ?></strong></small>
+    <?php endif; ?>
+
+    <?php if (in_array($paymentMethod, ['cash', 'cash / pay at venue'], true) && $paymentStatus === 'pending'): ?>
+        <form method="POST" action="confirm-cash.php" style="display:inline;">
+            <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+            <input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
+            <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Confirm that the final cash payment has been received?');">
+                💵 Confirm Cash Payment
+            </button>
+        </form>
+    <?php endif; ?>
+
+<?php elseif ($paymentStatus === 'paid' && $bookingStatus !== 'confirmed' && $bookingStatus !== 'cancelled'): ?>
+
+    <span class="status-badge payment-paid" style="margin-bottom:6px;">Payment Received</span>
+    <form method="POST" action="update-booking.php" style="display:inline;">
+        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+        <input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
+        <input type="hidden" name="status" value="Confirmed">
+        <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Confirm this paid booking?');">
+            ✅ Confirm Booking
+        </button>
+    </form>
+
+<?php elseif ($bookingStatus === 'confirmed'): ?>
+
+    <span class="status-badge booking-confirmed">✓ Booking Confirmed</span>
 
 <?php endif; ?>
 
-
-<?php
-
-/*
-|--------------------------------------------------------------------------
-| MANUAL BOOKING CONFIRMATION
-|--------------------------------------------------------------------------
-|
-| Only allow manual confirmation when payment
-| is already Paid.
-|
-*/
-
-if (
-
-    $paymentStatus === 'paid'
-
-    &&
-
-    $bookingStatus === 'pending'
-
-):
-
-?>
-
-
-<form method="POST" action="update-booking.php" style="display:inline;">
-<input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-<input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
-<input type="hidden" name="status" value="Confirmed">
-<button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Confirm this booking?');">✅ Confirm</button>
-</form>
-
-
+<?php if ($bookingStatus === 'pending' || $bookingStatus === 'payment required'): ?>
+    <form method="POST" action="update-booking.php" style="display:inline;">
+        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+        <input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
+        <input type="hidden" name="status" value="Cancelled">
+        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Cancel this booking?');">❌ Cancel</button>
+    </form>
 <?php endif; ?>
-
-
-<?php
-
-/*
-|--------------------------------------------------------------------------
-| CANCEL
-|--------------------------------------------------------------------------
-*/
-
-if (in_array($bookingStatus, ['pending','payment required'], true)):
-
-?>
-
-
-<form method="POST" action="update-booking.php" style="display:inline;">
-<input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-<input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
-<input type="hidden" name="status" value="Cancelled">
-<button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Cancel this booking?');">❌ Cancel</button>
-</form>
-
-
-<?php endif; ?>
-
-
-<?php
-
-/*
-|--------------------------------------------------------------------------
-| NO ACTION
-|--------------------------------------------------------------------------
-*/
-
-if (
-
-    $paymentMethod !== 'cash'
-
-    &&
-
-    !(
-        $paymentStatus === 'paid'
-        &&
-        $bookingStatus === 'pending'
-    )
-
-    &&
-
-    $bookingStatus !== 'pending'
-
-):
-
-?>
-
-<span>
-    —
-</span>
-
-<?php endif; ?>
-
 
 </div>
-
 </td>
+
 
 
 </tr>

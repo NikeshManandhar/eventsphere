@@ -1,65 +1,140 @@
-/* Admin stylesheet placeholder. */
+/* EventSphere Admin Panel - professional sidebar layout */
+:root { --admin-sidebar-width: 250px; --admin-border: #e5e7eb; --admin-bg: #f6f7fb; --admin-text: #1f2937; --admin-muted: #64748b; --admin-primary: #5b5ce2; }
+body.admin-layout { display:block; background:var(--admin-bg); color:var(--admin-text); min-height:100vh; }
+.admin-sidebar { position:fixed; left:0; top:0; bottom:0; width:var(--admin-sidebar-width); background:#fff; border-right:1px solid var(--admin-border); box-shadow:4px 0 18px rgba(15,23,42,.05); z-index:1100; display:flex; flex-direction:column; padding:18px 14px; overflow-y:auto; }
+.admin-sidebar .sidebar-brand { display:flex; align-items:center; gap:12px; padding:12px 12px 20px; margin-bottom:10px; text-decoration:none; color:#111827; border-bottom:1px solid var(--admin-border); }
+.admin-sidebar .sidebar-brand > i { width:42px; height:42px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg,#5b5ce2,#7c3aed); color:#fff; font-size:19px; }
+.admin-sidebar .sidebar-brand strong { display:block; font-size:17px; line-height:1.2; }
+.admin-sidebar .sidebar-brand small { display:block; color:var(--admin-muted); font-size:11px; margin-top:3px; }
+.admin-sidebar .sidebar-menu { display:flex; flex-direction:column; gap:4px; padding-top:8px; }
+.admin-sidebar .sidebar-menu a, .admin-sidebar .sidebar-bottom a { display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:9px; color:#475569; text-decoration:none; font-size:13px; font-weight:600; transition:.2s ease; }
+.admin-sidebar .sidebar-menu a i, .admin-sidebar .sidebar-bottom a i { width:20px; text-align:center; font-size:14px; }
+.admin-sidebar .sidebar-menu a:hover { background:#f4f4ff; color:var(--admin-primary); transform:translateX(2px); }
+.admin-sidebar .sidebar-menu a.active { background:#eeeeff; color:var(--admin-primary); box-shadow:inset 3px 0 0 var(--admin-primary); }
+.admin-sidebar .sidebar-bottom { margin-top:auto; padding-top:14px; border-top:1px solid var(--admin-border); }
+.admin-sidebar .sidebar-bottom a { color:#dc2626; }
+.admin-sidebar .sidebar-bottom a:hover { background:#fff1f2; }
+.admin-layout > section.dashboard, .admin-layout > .dashboard-wrapper { margin-left:var(--admin-sidebar-width); }
+.admin-layout .dashboard-wrapper .dashboard { margin-left:0; }
+.admin-layout .dashboard { padding:32px 28px; }
+.admin-layout .dashboard .container { max-width:1400px; }
+.admin-layout .dashboard-header { margin-bottom:26px; }
+.admin-layout .dashboard-header h1 { font-size:30px; margin-bottom:6px; }
+.admin-layout .dashboard-header p { color:var(--admin-muted); }
+.admin-layout .stats-grid { grid-template-columns:repeat(5,minmax(150px,1fr)); gap:16px; margin-bottom:24px; }
+.admin-layout .stat-box { text-align:left; padding:20px; border:1px solid var(--admin-border); box-shadow:0 2px 8px rgba(15,23,42,.04); opacity:1; animation:none; }
+.admin-layout .stat-box h2 { color:var(--admin-primary); font-size:27px; margin:0 0 5px; }
+.admin-layout .stat-box p { font-size:12px; }
+.admin-layout .feature-grid { gap:16px; margin-bottom:28px; }
+.admin-layout .feature { padding:20px; border:1px solid var(--admin-border); box-shadow:0 2px 8px rgba(15,23,42,.04); opacity:1; animation:none; }
+.admin-layout .feature:hover, .admin-layout .stat-box:hover { transform:none; box-shadow:0 6px 18px rgba(15,23,42,.07); }
+.admin-layout .dashboard-table { box-shadow:0 2px 8px rgba(15,23,42,.04); border:1px solid var(--admin-border); }
+.admin-layout .dashboard-table th { background:#f8fafc; color:#334155; border-bottom:1px solid var(--admin-border); }
+.admin-layout .dashboard-table td { background:#fff; }
+.admin-layout .btn { border-radius:7px; }
 
-/* Food menu: Venue -> Event -> Food dependent controls */
-.food-manager-card .form-help {
-    display: block;
-    margin-top: 6px;
-    color: #6b7280;
-    font-size: 13px;
+/* Full-width admin content: remove the large centered white gap beside the sidebar */
+.admin-layout .dashboard-wrapper {
+    width: calc(100% - var(--admin-sidebar-width));
+    margin-left: var(--admin-sidebar-width);
+    min-width: 0;
 }
-
-.food-manager-card select:disabled,
-.food-filter-form select:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-    background: #f3f4f6;
-}
-
-.food-filter-form {
-    display: grid;
-    grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr) auto auto;
-    gap: 14px;
-    align-items: end;
-    margin-bottom: 22px;
-}
-
-.food-filter-form .form-group {
-    margin: 0;
-}
-
-.checkbox-row {
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
-    font-weight: 600;
-}
-
-.form-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-top: 18px;
-}
-
-.food-table-image {
-    width: 80px;
-    height: 60px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.btn-small {
-    padding: 7px 12px;
-    font-size: 13px;
-}
-
-.table-responsive {
+.admin-layout .dashboard-wrapper .dashboard {
     width: 100%;
-    overflow-x: auto;
+    margin-left: 0;
+    box-sizing: border-box;
+}
+.admin-layout .dashboard > .container,
+.admin-layout .dashboard .container {
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+}
+.admin-layout .dashboard-header {
+    width: 100%;
 }
 
-@media (max-width: 850px) {
-    .food-filter-form {
-        grid-template-columns: 1fr;
+@media (max-width: 1100px) { .admin-layout .stats-grid { grid-template-columns:repeat(3,minmax(150px,1fr)); } }
+@media (max-width: 800px) {
+  :root { --admin-sidebar-width: 0px; }
+  .admin-sidebar { width:270px; transform:translateX(-100%); transition:transform .25s ease; }
+  .admin-sidebar.open { transform:translateX(0); }
+  .admin-layout .dashboard-wrapper, .admin-layout > section.dashboard { margin-left:0; width:100%; }
+  .admin-layout .dashboard-wrapper .dashboard { margin-left:0; width:100%; }
+  .admin-layout .dashboard { padding:24px 14px; }
+  .admin-layout .stats-grid { grid-template-columns:repeat(2,minmax(140px,1fr)); }
+  .admin-mobile-toggle { display:grid !important; }
+}
+@media (max-width: 520px) { .admin-layout .stats-grid { grid-template-columns:1fr; } }
+.admin-mobile-toggle { display:none; position:fixed; left:14px; top:14px; z-index:1200; width:42px; height:42px; border:0; border-radius:10px; background:#fff; box-shadow:0 3px 14px rgba(15,23,42,.12); color:var(--admin-primary); place-items:center; cursor:pointer; }
+
+
+/* =========================================================
+   GLOBAL ADMIN CONTENT ALIGNMENT
+   Apply one layout rule to every admin page. The sidebar is
+   fixed, while the page content occupies all remaining space.
+   This prevents the old dashboard-wrapper/container rules
+   from creating a second horizontal offset or white gap.
+========================================================= */
+body.admin-layout {
+    padding-left: var(--admin-sidebar-width);
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+body.admin-layout .admin-sidebar {
+    box-sizing: border-box;
+}
+
+body.admin-layout .dashboard-wrapper,
+body.admin-layout > .dashboard-wrapper,
+body.admin-layout .dashboard,
+body.admin-layout > section.dashboard,
+body.admin-layout .dashboard-wrapper > .dashboard {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+body.admin-layout .dashboard-wrapper {
+    display: block;
+}
+
+body.admin-layout .dashboard {
+    padding-left: 28px;
+    padding-right: 28px;
+}
+
+body.admin-layout .dashboard > .container,
+body.admin-layout .dashboard .container,
+body.admin-layout .dashboard-wrapper .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+}
+
+body.admin-layout .dashboard-table-container,
+body.admin-layout .dashboard-table {
+    max-width: none;
+}
+
+@media (max-width: 800px) {
+    body.admin-layout {
+        padding-left: 0;
+    }
+
+    body.admin-layout .dashboard,
+    body.admin-layout .dashboard-wrapper .dashboard {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding-left: 14px;
+        padding-right: 14px;
     }
 }

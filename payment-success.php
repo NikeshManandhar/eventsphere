@@ -68,7 +68,9 @@ $serviceRes = $serviceStmt->get_result();
 while ($sRow = $serviceRes->fetch_assoc()) $serviceItems[] = $sRow;
 $serviceStmt->close();
 
-$isCash = isset($_GET['cash']) || strtolower($booking['payment_method'] ?? '') === 'cash';
+$method = strtolower(trim((string)($booking['payment_method'] ?? '')));
+$isCash = in_array($method, ['cash', 'cash / pay at venue'], true);
+$isConfirmed = ($booking['booking_status'] === 'Confirmed' && $booking['payment_status'] === 'Paid');
 
 include __DIR__ . '/includes/header.php';
 ?>
@@ -77,14 +79,18 @@ include __DIR__ . '/includes/header.php';
     <div class="container" style="max-width: 750px;">
         <!-- Success Banner -->
         <div class="payment-feedback-banner <?= $isCash ? 'cash-banner' : 'paid-banner' ?>" style="text-align:center; margin-bottom: 25px;">
-            <?php if ($isCash): ?>
-                <div class="feedback-icon" style="font-size: 48px; color: #f59e0b;"><i class="fas fa-hand-holding-usd"></i></div>
-                <h1 style="margin: 10px 0 5px;">Cash Reservation Confirmed</h1>
-                <p style="color: #64748b; margin: 0;">Your reservation is locked. Please present your digital pass and pay at the event venue.</p>
-            <?php else: ?>
+            <?php if ($isConfirmed): ?>
                 <div class="feedback-icon" style="font-size: 48px; color: #10b981;"><i class="fas fa-check-circle"></i></div>
-                <h1 style="margin: 10px 0 5px;">Payment Successful!</h1>
-                <p style="color: #64748b; margin: 0;">Thank you! Your transaction is verified and your booking is confirmed.</p>
+                <h1 style="margin: 10px 0 5px;">Booking Confirmed!</h1>
+                <p style="color: #64748b; margin: 0;">Your payment has been verified and your booking is confirmed. You can print this confirmation for your records.</p>
+            <?php elseif ($isCash): ?>
+                <div class="feedback-icon" style="font-size: 48px; color: #f59e0b;"><i class="fas fa-hand-holding-usd"></i></div>
+                <h1 style="margin: 10px 0 5px;">Cash Payment Pending</h1>
+                <p style="color: #64748b; margin: 0;">Your cash payment choice has been recorded. Please pay at the venue. The booking remains pending until an administrator verifies the cash payment. Refresh this page after admin verification to see your confirmation.</p>
+            <?php else: ?>
+                <div class="feedback-icon" style="font-size: 48px; color: #f59e0b;"><i class="fas fa-clock"></i></div>
+                <h1 style="margin: 10px 0 5px;">Booking Awaiting Confirmation</h1>
+                <p style="color: #64748b; margin: 0;">Your booking is not yet confirmed. Check your booking status for the latest update.</p>
             <?php endif; ?>
         </div>
 
@@ -95,7 +101,7 @@ include __DIR__ . '/includes/header.php';
                     <i class="fas fa-calendar-check"></i> <?= SITE_NAME ?> Event Pass
                 </div>
                 <div class="booking-status-pill">
-                    <?= get_status_badge($booking['payment_status']) ?>
+                    <?= get_status_badge($booking['booking_status']) ?>
                 </div>
             </div>
 
@@ -129,7 +135,7 @@ include __DIR__ . '/includes/header.php';
                             <span class="booking-label">Catering / Food Add-ons:</span>
                             <ul>
                                 <?php foreach ($foodItems as $fi): ?>
-                                    <li><?= (int)$fi['quantity'] ?>x <?= e($fi['item_name']) ?> (Rs. <?= number_format((float)$fi['unit_price'] * (int)$fi['quantity'], 2) ?>)</li>
+                                    <li><?= e($fi['item_name']) ?> (Rs. <?= number_format((float)$fi['unit_price'], 2) ?>)</li>
                                 <?php endforeach; ?>
                             </ul>
                         </div>
@@ -145,7 +151,7 @@ include __DIR__ . '/includes/header.php';
                 <div class="booking-reference-section">
                     <div id="bookingReference" class="qr-canvas-holder"></div>
                     <span class="booking-ref-text"><?= e($booking['booking_reference']) ?></span>
-                    <small>Scan for venue entry</small>
+                    <small><?= $isConfirmed ? 'Confirmed booking pass' : 'Booking reference — not valid for entry until confirmed' ?></small>
                 </div>
             </div>
 

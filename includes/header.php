@@ -6,7 +6,7 @@ require_once __DIR__ . '/functions.php';
 
 // Check if current page is inside dashboard
 $requestUri = $_SERVER['REQUEST_URI'] ?? '';
-$isDashboard = strpos($requestUri, '/admin/') !== false;
+$isDashboard = strpos($requestUri, '/admin/') !== false && basename(parse_url($requestUri, PHP_URL_PATH) ?? '') !== 'login.php';
 
 $siteUrl = rtrim(SITE_URL, '/') . '/';
 ?>
@@ -37,9 +37,9 @@ $siteUrl = rtrim(SITE_URL, '/') . '/';
 </head>
 
 <body>
-<?php if (!$isDashboard): ?>
-
+<?php if ($isDashboard): ?>
+    <?php include __DIR__ . '/admin_sidebar.php'; ?>
+<?php else: ?>
     <?php include __DIR__ . '/navigation.php'; ?>
-
 <?php endif; ?>
 <?= render_flash() ?>

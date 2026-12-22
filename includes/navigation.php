@@ -11,7 +11,7 @@
                         <li><a href="<?=SITE_URL?>index.php" class="<?=($current==='index.php')?'active':''?>">Home</a></li>
                         <!-- <li><a href="<?=SITE_URL?>user/events.php" class="<?=($current==='events.php')?'active':''?>">Events</a></li> -->
                         <li><a href="<?=SITE_URL?>venue.php" class="<?=($current==='venue.php')?'active':''?>">Venues</a></li>
-                        <li><a href="<?=SITE_URL?>contact.php" class="<?=($current==='contact.php')?'active':''?>">Contact</a></li>
+                        <li><a href="<?=SITE_URL?>contact.php" class="<?=($current==='contact.php')?'active':''?>">Get in touch</a></li>
                         <li><a href="<?=SITE_URL?>about.php" class="<?=($current==='about.php')?'active':''?>">About Us</a></li>
                     </ul>
                     <div class="nav-buttons">

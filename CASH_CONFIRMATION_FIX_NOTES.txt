@@ -1,0 +1,36 @@
+EventSphere cash booking confirmation fix
+========================================
+
+Changes:
+1. Payment methods are now stored using the exact database ENUM values:
+   - eSewa
+   - Cash / Pay at Venue
+   Previously the PHP code stored lowercase "cash"/"esewa", which do not
+   match the bookings/payments ENUM definitions and can be saved as empty
+   values in MariaDB.
+2. Cash confirmation now only succeeds for a booking in "Payment Required"
+   with payment method "Cash / Pay at Venue" and pending payment status.
+3. The admin cash-confirm action checks that a row was actually updated
+   before recording a successful payment.
+4. eSewa success stores the canonical "eSewa" value.
+5. payment-success.php now reads the saved database statuses. It shows
+   "Booking Confirmed!" only when payment_status=Paid AND
+   booking_status=Confirmed. Cash requests remain clearly pending until
+   the admin verifies payment.
+6. The booking receipt shows the booking status, not only payment status.
+7. Food selections are saved once per selected menu item (quantity 1);
+   the receipt no longer displays the guest count as a food quantity.
+
+Important workflow:
+- Admin first reviews the booking and sets the final amount.
+- Customer chooses Cash / Pay at Venue.
+- Booking remains Payment Required / Pending.
+- After the customer pays at the venue, admin clicks "Confirm Cash Payment".
+- The booking then becomes Confirmed / Paid and the receipt displays
+  "Booking Confirmed!".
+
+Validation:
+- PHP syntax check passed for all 69 PHP files.
+- ZIP archive integrity checked.
+- Live MariaDB/browser/admin workflow and eSewa gateway were not available
+  for end-to-end execution in this environment.

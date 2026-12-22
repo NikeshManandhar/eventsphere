@@ -100,7 +100,7 @@ if (isset($_GET['delete'])) {
 
 $result = $conn->query('SELECT * FROM venues ORDER BY id DESC');
 include __DIR__ . '/../includes/header.php';
-include 'navbar.php';
+
 ?>
 <div class="dashboard-wrapper">
 <section class="dashboard">

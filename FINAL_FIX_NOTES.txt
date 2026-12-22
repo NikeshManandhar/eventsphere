@@ -1,0 +1,16 @@
+EventSphere - BCA 4th Semester Project
+
+Database import: database/eventsphere_suitable.sql (also mirrored as eventsphere.sql,
+eventsphere-final.sql and eventsphere_final.sql for compatibility with existing links).
+
+Applied corrections in this revision:
+- Food menu selections are charged once per selected item; guest count does not multiply food prices.
+- Food item snapshot quantity is stored as 1 in booking submission and customization updates.
+- Food totals use the fixed unit-price snapshot rather than unit_price * guest quantity.
+- Booking submission stores venue service selections in booking_services, which references venue_services.
+- Booking availability checks overlapping start/end times for active booking statuses.
+- Payment method strings are normalized to the database enum values eSewa and Cash / Pay at Venue in the shared payment upsert helper.
+- Event feedback reads/writes use the venue-based feedback schema.
+
+Validation performed: PHP syntax lint on all 69 PHP files; ZIP integrity check after packaging.
+Not performed: live MariaDB integration, browser workflow, or live eSewa gateway verification. Please test using a backup database before replacing an existing installation.

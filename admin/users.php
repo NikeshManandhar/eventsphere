@@ -68,7 +68,7 @@ $result = $stmt->get_result();
 include '../includes/header.php';
 ?>
 
-<?php include 'navbar.php'; ?>
+<?php  ?>
 
 <div class="dashboard-wrapper">
     <section class="dashboard">

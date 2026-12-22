@@ -398,6 +398,23 @@ Pay securely through the official eSewa payment gateway.
 
 </label>
 
+<label class="payment-method">
+
+<input
+    type="radio"
+    name="payment_method"
+    value="cash"
+>
+
+<strong>
+💵 Cash / Pay at Venue
+</strong>
+
+<p>
+Choose this option to pay in cash at the venue. Your booking will remain pending until an administrator verifies the payment.
+</p>
+
+</label>
 
 </div>
 

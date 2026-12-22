@@ -381,7 +381,7 @@ include __DIR__ . '/includes/header.php';
                         <li><i class="fas fa-check-circle"></i> Venue booking request</li>
                         <li><i class="fas fa-utensils"></i> Customizable food menu</li>
                         <li><i class="fas fa-wand-magic-sparkles"></i> Decoration, music &amp; photography</li>
-                        <li><i class="fas fa-credit-card"></i> Cash, Khalti or eSewa payment</li>
+                        <li><i class="fas fa-credit-card"></i> eSewa or Cash / Pay at Venue payment</li>
                     </ul>
                 </div>
             </aside>

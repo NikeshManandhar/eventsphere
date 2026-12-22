@@ -42,18 +42,13 @@ $bookingId =
     : 0;
 
 
-$paymentMethod =
-    isset($_POST['payment_method'])
-    ? strtolower(
-        trim($_POST['payment_method'])
-    )
-    : '';
+$paymentMethodInput = isset($_POST['payment_method']) ? strtolower(trim($_POST['payment_method'])) : '';
+$paymentMethod = $paymentMethodInput === 'cash' ? 'Cash / Pay at Venue' : ($paymentMethodInput === 'esewa' ? 'eSewa' : '');
 
 
 $allowedMethods = [
-    'cash',
-    'khalti',
-    'esewa'
+    'Cash / Pay at Venue',
+    'eSewa'
 ];
 
 
@@ -197,7 +192,7 @@ $stmt->close();
    CASH
 ===================================================== */
 
-if ($paymentMethod === 'cash') {
+if ($paymentMethod === 'Cash / Pay at Venue') {
 
 
     /*
@@ -218,7 +213,7 @@ if ($paymentMethod === 'cash') {
 
         SET
 
-            payment_method = 'cash',
+            payment_method = 'Cash / Pay at Venue',
 
             payment_status = 'Pending',
 
@@ -258,187 +253,10 @@ if ($paymentMethod === 'cash') {
 
 
 /* =====================================================
-   KHALTI
-===================================================== */
-
-if ($paymentMethod === 'khalti') {
-
-
-    /*
-     * Khalti requires paisa.
-     */
-
-    $amountPaisa =
-        (int)round(
-            $amount * 100
-        );
-
-
-    $purchaseOrderId =
-        $booking['booking_reference'];
-
-
-    $payload = [
-
-        'return_url' =>
-            PAYMENT_BASE_URL .
-            '/khalti-callback.php',
-
-        'website_url' =>
-            PAYMENT_BASE_URL,
-
-        'amount' =>
-            $amountPaisa,
-
-        'purchase_order_id' =>
-            $purchaseOrderId,
-
-        'purchase_order_name' =>
-            $booking['title'],
-
-    ];
-
-
-    $ch =
-        curl_init(
-            KHALTI_API_URL .
-            '/epayment/initiate/'
-        );
-
-
-    curl_setopt_array(
-        $ch,
-        [
-
-            CURLOPT_RETURNTRANSFER => true,
-
-            CURLOPT_POST => true,
-
-            CURLOPT_POSTFIELDS =>
-                json_encode(
-                    $payload
-                ),
-
-            CURLOPT_HTTPHEADER => [
-
-                'Authorization: Key ' .
-                KHALTI_SECRET_KEY,
-
-                'Content-Type: application/json',
-
-            ],
-
-            CURLOPT_TIMEOUT => 30,
-
-        ]
-    );
-
-
-    $response =
-        curl_exec($ch);
-
-
-    $httpCode =
-        curl_getinfo(
-            $ch,
-            CURLINFO_HTTP_CODE
-        );
-
-
-    $curlError =
-        curl_error($ch);
-
-
-    curl_close($ch);
-
-
-    if (
-        $response === false ||
-        !empty($curlError)
-    ) {
-
-        die(
-            "Khalti connection failed."
-        );
-
-    }
-
-
-    $data =
-        json_decode(
-            $response,
-            true
-        );
-
-
-    if (
-        $httpCode >= 400 ||
-        empty($data['pidx']) ||
-        empty($data['payment_url'])
-    ) {
-
-        die(
-            "Khalti payment initiation failed.<br><pre>" .
-            htmlspecialchars($response) .
-            "</pre>"
-        );
-
-    }
-
-
-    /*
-     * Store pidx as transaction ID temporarily.
-     */
-
-    $pidx =
-        $data['pidx'];
-
-
-    $stmt = $conn->prepare("
-
-        UPDATE bookings
-
-        SET
-
-            transaction_id = ?,
-
-            payment_status = 'Pending'
-
-        WHERE id = ?
-
-          AND user_id = ?
-
-    ");
-
-
-    $stmt->bind_param(
-        "sii",
-        $pidx,
-        $bookingId,
-        $userId
-    );
-
-
-    $stmt->execute();
-
-    $stmt->close();
-
-
-    header(
-        "Location: " .
-        $data['payment_url']
-    );
-
-    exit();
-
-}
-
-
-/* =====================================================
    eSEWA
 ===================================================== */
 
-if ($paymentMethod === 'esewa') {
+if ($paymentMethod === 'eSewa') {
 
 
     /*
