@@ -18,5 +18,6 @@ include __DIR__ . '/../includes/header.php';
 <div class="feature"><h3>Browse Events</h3><p>Find upcoming events and reserve your place.</p><a class="btn btn-primary" href="events.php">Explore Events</a></div>
 <div class="feature"><h3>My Bookings</h3><p>Review bookings, payments and event details.</p><a class="btn btn-primary" href="bookings.php">View Bookings</a></div>
 <div class="feature"><h3>My Profile</h3><p>Update your account and contact information.</p><a class="btn btn-primary" href="profile.php">Open Profile</a></div>
+<div class="feature"><h3>Notifications</h3><p>See booking confirmations and account updates.</p><a class="btn btn-primary" href="notifications.php">View Notifications</a></div>
 </div></div></section>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

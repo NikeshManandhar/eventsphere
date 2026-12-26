@@ -1,0 +1,16 @@
+EventSphere final update notes
+
+Included:
+- Fixed food pricing in the public booking estimate, server-side booking submission, user customization estimate, and booking total helper: each selected food menu item is charged once, not multiplied by guest count.
+- New booking food snapshots store quantity=1 and total_price=unit_price.
+- Added nullable event_type_id columns and foreign keys to venue_services and event_services in the supplied full database SQL export.
+- Added the notifications table to the full database SQL export. The existing in-app notification page and cash-confirmation notification flow are retained.
+- Booking confirmation page now distinguishes a genuinely Paid + Confirmed booking from a pending payment/confirmation state, and its bill has compact A4 print styling.
+
+Database files:
+- Import EventSphere_Final.sql for a fresh database installation.
+- For an existing database that still has the old schema, use database/eventsphere_update_migration.sql only if event_type_id is not already present on either service table and notifications does not already exist. Back up the database first.
+
+Payment methods remain eSewa and Cash / Pay at Venue.
+
+Validation performed: PHP syntax check passed for all 70 PHP files; ZIP integrity checked after packaging. No live MariaDB import, browser workflow, or eSewa gateway transaction was run in this environment.

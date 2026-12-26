@@ -42,13 +42,17 @@ $bookingId =
     : 0;
 
 
-$paymentMethodInput = isset($_POST['payment_method']) ? strtolower(trim($_POST['payment_method'])) : '';
-$paymentMethod = $paymentMethodInput === 'cash' ? 'Cash / Pay at Venue' : ($paymentMethodInput === 'esewa' ? 'eSewa' : '');
+$paymentMethod =
+    isset($_POST['payment_method'])
+    ? strtolower(
+        trim($_POST['payment_method'])
+    )
+    : '';
 
 
 $allowedMethods = [
-    'Cash / Pay at Venue',
-    'eSewa'
+    'cash',
+    'esewa'
 ];
 
 
@@ -192,7 +196,7 @@ $stmt->close();
    CASH
 ===================================================== */
 
-if ($paymentMethod === 'Cash / Pay at Venue') {
+if ($paymentMethod === 'cash') {
 
 
     /*
@@ -213,7 +217,7 @@ if ($paymentMethod === 'Cash / Pay at Venue') {
 
         SET
 
-            payment_method = 'Cash / Pay at Venue',
+            payment_method = 'cash',
 
             payment_status = 'Pending',
 
@@ -256,7 +260,7 @@ if ($paymentMethod === 'Cash / Pay at Venue') {
    eSEWA
 ===================================================== */
 
-if ($paymentMethod === 'eSewa') {
+if ($paymentMethod === 'esewa') {
 
 
     /*

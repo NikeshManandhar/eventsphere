@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 21, 2026 at 02:26 PM
+-- Generation Time: Dec 22, 2026 at 05:12 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -60,7 +60,8 @@ CREATE TABLE `bookings` (
 --
 
 INSERT INTO `bookings` (`id`, `booking_reference`, `user_id`, `event_id`, `venue_id`, `event_type_id`, `event_type`, `event_name`, `event_date`, `start_time`, `end_time`, `guest_count`, `quantity`, `special_requirements`, `venue_cost`, `estimated_amount`, `final_amount`, `total_amount`, `payment_method`, `payment_status`, `booking_status`, `admin_notes`, `transaction_id`, `booking_date`, `updated_at`) VALUES
-(1, 'BK20260922090243588', 3, 11, 6, 1, 'Wedding', 'Marriage Ceremony', '2026-09-23', '10:00:00', '15:02:00', 492, 492, 'xvc,vb', 42000.00, 42000.00, 42000.00, 42000.00, 'Cash / Pay at Venue', 'Pending', 'Pending', NULL, 'CASH-BK20260922090243588', '2026-09-22 03:17:43', '2026-10-06 00:52:54');
+(1, 'BK20260922090243588', 3, 11, 6, 1, 'Wedding', 'Marriage Ceremony', '2026-09-23', '10:00:00', '15:02:00', 492, 492, 'xvc,vb', 42000.00, 42000.00, 42000.00, 42000.00, 'Cash / Pay at Venue', 'Paid', 'Confirmed', NULL, 'CASH-CONFIRMED-BK20260922090243588', '2026-09-22 03:17:43', '2026-12-21 14:15:43'),
+(2, 'BK20261222080040868', 4, 12, 6, 3, 'Birthday Party', 'Nikita\'s birthday', '2026-12-23', '03:00:00', '20:00:00', 50, 50, '', 42000.00, 163000.00, 163000.00, 163000.00, 'Cash / Pay at Venue', 'Pending', 'Pending', NULL, 'CASH-BK20261222080040868', '2026-12-22 02:15:40', '2026-12-22 03:57:13');
 
 -- --------------------------------------------------------
 
@@ -91,6 +92,22 @@ CREATE TABLE `booking_food_items` (
   `total_price` decimal(12,2) NOT NULL DEFAULT 0.00,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `booking_food_items`
+--
+
+INSERT INTO `booking_food_items` (`id`, `booking_id`, `food_item_id`, `quantity`, `unit_price`, `total_price`, `created_at`) VALUES
+(11, 2, 116, 1, 180.00, 180.00, '2026-12-22 03:56:09'),
+(12, 2, 46, 1, 400.00, 400.00, '2026-12-22 03:56:09'),
+(13, 2, 76, 1, 120.00, 120.00, '2026-12-22 03:56:09'),
+(14, 2, 66, 1, 350.00, 350.00, '2026-12-22 03:56:09'),
+(15, 2, 96, 1, 450.00, 450.00, '2026-12-22 03:56:09'),
+(16, 2, 86, 1, 150.00, 150.00, '2026-12-22 03:56:09'),
+(17, 2, 106, 1, 120.00, 120.00, '2026-12-22 03:56:09'),
+(18, 2, 16, 1, 250.00, 250.00, '2026-12-22 03:56:09'),
+(19, 2, 36, 1, 300.00, 300.00, '2026-12-22 03:56:09'),
+(20, 2, 6, 1, 100.00, 100.00, '2026-12-22 03:56:09');
 
 -- --------------------------------------------------------
 
@@ -165,7 +182,8 @@ INSERT INTO `events` (`id`, `category_id`, `event_type_id`, `venue_id`, `title`,
 (8, 1, 1, 8, 'Bhairabkunda Party Palace - Booking Services', 'Service catalog for Bhairabkunda Party Palace', 'Bhairabkunda Party Palace', 'Banepa, Kavrepalanchok, Nepal', '2026-10-18', '10:00:00', 0.00, 350, 350, 'bhairabkunda-party-palace.jpg', 'Active', '2026-09-18 01:44:53', '2026-09-18 01:44:53'),
 (9, 1, 1, 9, 'Punyamata Banquet - Booking Services', 'Service catalog for Punyamata Banquet', 'Punyamata Banquet', 'Banepa, Kavrepalanchok, Nepal', '2026-10-18', '10:00:00', 0.00, 400, 400, 'punyamata.jpg', 'Active', '2026-09-18 01:44:53', '2026-09-18 01:44:53'),
 (10, 1, 1, 10, 'Sopu Hitti Event Venue - Booking Services', 'Service catalog for Sopu Hitti Event Venue', 'Sopu Hitti Event Venue', 'Banepa, Kavrepalanchok, Nepal', '2026-10-18', '10:00:00', 0.00, 300, 300, 'sopu-hitti.jpg', 'Active', '2026-09-18 01:44:53', '2026-09-18 01:44:53'),
-(11, NULL, 1, 6, 'Marriage Ceremony', 'Customer booking for Araniko Banquet', 'Araniko Banquet', 'Banepa, Kavrepalanchok, Nepal', '2026-09-23', '10:00:00', 0.00, 0, 0, 'araniko-banquet.jpg', 'Active', '2026-09-22 03:17:43', '2026-09-22 03:17:43');
+(11, NULL, 1, 6, 'Marriage Ceremony', 'Customer booking for Araniko Banquet', 'Araniko Banquet', 'Banepa, Kavrepalanchok, Nepal', '2026-09-23', '10:00:00', 0.00, 0, 0, 'araniko-banquet.jpg', 'Active', '2026-09-22 03:17:43', '2026-09-22 03:17:43'),
+(12, NULL, 3, 6, 'Nikita\'s birthday', 'Customer booking for Araniko Banquet', 'Araniko Banquet', 'Banepa, Kavrepalanchok, Nepal', '2026-12-23', '03:00:00', 0.00, 0, 0, 'araniko-banquet.jpg', 'Active', '2026-12-22 02:15:40', '2026-12-22 02:15:40');
 
 -- --------------------------------------------------------
 
@@ -201,6 +219,7 @@ INSERT INTO `event_categories` (`id`, `name`, `description`, `is_active`, `creat
 CREATE TABLE `event_services` (
   `id` int(10) UNSIGNED NOT NULL,
   `event_id` int(10) UNSIGNED NOT NULL,
+  `event_type_id` int(10) UNSIGNED DEFAULT NULL,
   `service_type` varchar(100) NOT NULL,
   `service_name` varchar(150) NOT NULL,
   `description` text DEFAULT NULL,
@@ -310,7 +329,7 @@ CREATE TABLE `feedback` (
   `comment` text DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -519,7 +538,8 @@ CREATE TABLE `payments` (
 --
 
 INSERT INTO `payments` (`id`, `booking_id`, `user_id`, `amount`, `payment_method`, `transaction_id`, `status`, `gateway_response`, `paid_at`, `created_at`, `updated_at`) VALUES
-(1, 1, 3, 42000.00, 'Cash / Pay at Venue', 'CASH-BK20260922090243588', 'Pending', NULL, NULL, '2026-10-06 00:51:54', '2026-10-06 00:52:54');
+(1, 1, 3, 42000.00, 'Cash / Pay at Venue', 'CASH-CONFIRMED-BK20260922090243588', 'Paid', NULL, '2026-12-21 20:00:43', '2026-10-06 00:51:54', '2026-12-21 14:15:43'),
+(2, 2, 4, 163000.00, 'Cash / Pay at Venue', NULL, 'Pending', NULL, NULL, '2026-12-22 02:17:27', '2026-12-22 02:17:48');
 
 -- --------------------------------------------------------
 
@@ -548,13 +568,32 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `firstname`, `lastname`, `email`, `password`, `phone`, `address`, `profile_image`, `role`, `is_active`, `last_login`, `created_at`, `updated_at`) VALUES
-(1, 'Admin', 'EventSphere', 'admin@eventsphere.local', '$2y$12$OTA7WVRAql1ezy9jx0IxG.jLGr9731jgiT0ktT5bXy4bUCK8cXA86', NULL, NULL, NULL, 'admin', 1, '2026-10-06 06:35:22', '2026-09-18 01:44:53', '2026-10-06 00:50:22'),
+(1, 'Admin', 'EventSphere', 'admin@eventsphere.local', '$2y$12$OTA7WVRAql1ezy9jx0IxG.jLGr9731jgiT0ktT5bXy4bUCK8cXA86', NULL, NULL, NULL, 'admin', 1, '2026-12-22 09:41:33', '2026-09-18 01:44:53', '2026-12-22 03:56:33'),
 (2, 'Demo', 'User', 'user@eventsphere.local', '$2y$12$MKFyad.5YZ2cNjtTb86NW.4E0ZNE.Jg5eb6OMj3N0w.Qf3QxpJVua', NULL, NULL, NULL, 'user', 1, NULL, '2026-09-18 01:44:53', '2026-09-18 01:44:53'),
-(3, 'Nikesh', 'Manandhar', 'nikeshmanandhar04@gmail.com', '$2y$10$rqR5GHWYKy287AfY9Q0i0u8UgjTUanCGAo7Nmzar/4dnfakTEA86S', NULL, NULL, NULL, 'user', 1, '2026-12-21 08:12:21', '2026-09-22 03:14:42', '2026-12-21 02:27:21');
+(3, 'Nikesh', 'Manandhar', 'nikeshmanandhar04@gmail.com', '$2y$10$rqR5GHWYKy287AfY9Q0i0u8UgjTUanCGAo7Nmzar/4dnfakTEA86S', NULL, NULL, NULL, 'user', 1, '2026-12-21 08:12:21', '2026-09-22 03:14:42', '2026-12-21 02:27:21'),
+(4, 'Nikesh', 'Manandhar', 'nikeshmanandhar0@gmail.com', '$2y$10$yfY3YBCWN2N4tnbYUflBdOM.TNxeMdrEj3BULUldvx0n3/hWIXGna', NULL, NULL, NULL, 'user', 1, '2026-12-22 09:42:02', '2026-12-21 14:14:01', '2026-12-22 03:57:02');
 
 -- --------------------------------------------------------
 
 --
+
+-- In-app customer notifications
+CREATE TABLE `notifications` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `booking_id` int(10) UNSIGNED DEFAULT NULL,
+  `title` varchar(150) NOT NULL,
+  `message` text NOT NULL,
+  `type` varchar(40) NOT NULL DEFAULT 'booking',
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_notifications_user_read` (`user_id`,`is_read`,`created_at`),
+  KEY `idx_notifications_booking` (`booking_id`),
+  CONSTRAINT `fk_notifications_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_notifications_booking` FOREIGN KEY (`booking_id`) REFERENCES `bookings` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Table structure for table `venues`
 --
 
@@ -596,6 +635,7 @@ INSERT INTO `venues` (`id`, `name`, `location`, `description`, `capacity`, `pric
 CREATE TABLE `venue_services` (
   `id` int(10) UNSIGNED NOT NULL,
   `venue_id` int(10) UNSIGNED NOT NULL,
+  `event_type_id` int(10) UNSIGNED DEFAULT NULL,
   `service_type` varchar(100) NOT NULL,
   `service_name` varchar(150) NOT NULL,
   `description` text DEFAULT NULL,
@@ -734,6 +774,7 @@ ALTER TABLE `event_categories`
 ALTER TABLE `event_services`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_event_services_event` (`event_id`),
+  ADD KEY `idx_event_services_type` (`event_type_id`),
   ADD KEY `idx_event_services_available` (`is_available`);
 
 --
@@ -803,6 +844,7 @@ ALTER TABLE `venues`
 ALTER TABLE `venue_services`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_services_venue` (`venue_id`),
+  ADD KEY `idx_services_event_type` (`event_type_id`),
   ADD KEY `idx_services_type` (`service_type`),
   ADD KEY `idx_services_available` (`is_available`);
 
@@ -814,7 +856,7 @@ ALTER TABLE `venue_services`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `booking_event_services`
@@ -826,7 +868,7 @@ ALTER TABLE `booking_event_services`
 -- AUTO_INCREMENT for table `booking_food_items`
 --
 ALTER TABLE `booking_food_items`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `booking_services`
@@ -844,7 +886,7 @@ ALTER TABLE `contact_messages`
 -- AUTO_INCREMENT for table `events`
 --
 ALTER TABLE `events`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `event_categories`
@@ -886,13 +928,13 @@ ALTER TABLE `food_orders`
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `venues`
@@ -952,7 +994,8 @@ ALTER TABLE `events`
 -- Constraints for table `event_services`
 --
 ALTER TABLE `event_services`
-  ADD CONSTRAINT `fk_event_services_event` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_event_services_event` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_event_services_type` FOREIGN KEY (`event_type_id`) REFERENCES `event_types` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
 -- Constraints for table `feedback`
@@ -987,7 +1030,8 @@ ALTER TABLE `payments`
 -- Constraints for table `venue_services`
 --
 ALTER TABLE `venue_services`
-  ADD CONSTRAINT `fk_service_venue` FOREIGN KEY (`venue_id`) REFERENCES `venues` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_service_venue` FOREIGN KEY (`venue_id`) REFERENCES `venues` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_venue_services_type` FOREIGN KEY (`event_type_id`) REFERENCES `event_types` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

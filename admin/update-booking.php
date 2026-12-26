@@ -239,9 +239,33 @@ if ($status === 'Confirmed') {
     );
 
     $stmt->execute();
-
+    $wasConfirmed = ($stmt->affected_rows === 1);
     $stmt->close();
 
+    if ($wasConfirmed) {
+        $noticeStmt = $conn->prepare("
+            SELECT b.user_id, b.booking_reference, COALESCE(NULLIF(b.event_name, ''), e.title) AS event_name
+            FROM bookings b
+            LEFT JOIN events e ON e.id = b.event_id
+            WHERE b.id = ?
+            LIMIT 1
+        ");
+        $noticeStmt->bind_param('i', $id);
+        $noticeStmt->execute();
+        $notice = $noticeStmt->get_result()->fetch_assoc();
+        $noticeStmt->close();
+
+        if ($notice) {
+            create_user_notification(
+                $conn,
+                (int)$notice['user_id'],
+                $id,
+                'Booking Confirmed',
+                'Your booking ' . $notice['booking_reference'] . ' for ' . $notice['event_name'] . ' has been confirmed by the administrator.',
+                'booking'
+            );
+        }
+    }
 
     header(
         "Location: bookings.php?msg=confirmed"

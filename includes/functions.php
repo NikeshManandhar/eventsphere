@@ -233,7 +233,7 @@ function upsert_payment_record(
 function booking_totals(mysqli $conn, int $bookingId, ?int $userId = null): array
 {
     $sql = "SELECT b.quantity, e.price AS booking_price,
-               COALESCE(SUM(bf.unit_price * bf.quantity), 0) AS food_total
+               COALESCE(SUM(CASE WHEN bf.total_price > 0 THEN bf.total_price ELSE bf.unit_price END), 0) AS food_total
             FROM bookings b
             INNER JOIN events e ON e.id = b.event_id
             LEFT JOIN booking_food_items bf ON bf.booking_id = b.id
@@ -259,7 +259,7 @@ if (!function_exists('calculate_booking_total')) {
     function calculate_booking_total(mysqli $conn, int $bookingId, int $userId = 0): array
     {
         $sql = "SELECT b.quantity, e.price AS booking_price,
-                       COALESCE((SELECT SUM(bf.unit_price * bf.quantity) FROM booking_food_items bf WHERE bf.booking_id=b.id),0) AS food_total,
+                       COALESCE((SELECT SUM(CASE WHEN bf.total_price > 0 THEN bf.total_price ELSE bf.unit_price END) FROM booking_food_items bf WHERE bf.booking_id=b.id),0) AS food_total,
                        COALESCE((SELECT SUM(bs.unit_price) FROM booking_event_services bs WHERE bs.booking_id=b.id),0) AS service_total
                 FROM bookings b INNER JOIN events e ON e.id=b.event_id
                 WHERE b.id=?" . ($userId > 0 ? " AND b.user_id=?" : "") . " LIMIT 1";
@@ -272,4 +272,29 @@ if (!function_exists('calculate_booking_total')) {
         $food=(float)$row['food_total']; $services=(float)$row['service_total'];
         return ['quantity'=>(int)$row['quantity'],'booking_price'=>(float)$row['booking_price'],'booking_base_total'=>$base,'food_total'=>$food,'service_total'=>$services,'total'=>round($base+$food+$services,2)];
     }
+}
+
+
+/**
+ * Create an in-app notification for a user.
+ * Notifications are shown in user/notifications.php.
+ */
+function create_user_notification(mysqli $conn, int $userId, int $bookingId, string $title, string $message, string $type = 'booking'): bool
+{
+    if ($userId <= 0 || $bookingId <= 0) {
+        return false;
+    }
+
+    $stmt = $conn->prepare("
+        INSERT INTO notifications (user_id, booking_id, title, message, type)
+        VALUES (?, ?, ?, ?, ?)
+    ");
+    if (!$stmt) {
+        return false;
+    }
+
+    $stmt->bind_param('iisss', $userId, $bookingId, $title, $message, $type);
+    $ok = $stmt->execute();
+    $stmt->close();
+    return $ok;
 }

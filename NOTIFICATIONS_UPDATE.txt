@@ -1,0 +1,20 @@
+EventSphere - User Booking Notifications
+
+What changed:
+- Added notifications table to the main SQL schema files.
+- Added database/add_notifications.sql for existing databases.
+- Added includes/functions.php helper create_user_notification().
+- Added user/notifications.php to show a user's notifications and mark them read.
+- Added Notifications link on user/dashboard.php.
+- Admin cash confirmation now creates a notification after a successful status change.
+- Admin manual booking confirmation now creates a notification after a successful status change.
+
+For an existing database:
+1. Back up the database.
+2. Open phpMyAdmin and select the eventsphere database.
+3. Import database/add_notifications.sql.
+4. Replace the project files with this ZIP.
+5. Test with a user booking, then confirm it from the admin panel.
+6. Log in as that user and open Dashboard > Notifications.
+
+For a fresh database, import one of the synchronized main EventSphere SQL scripts instead.

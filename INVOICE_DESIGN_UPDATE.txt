@@ -1,0 +1,19 @@
+EventSphere Invoice Design Update
+=================================
+
+Updated: payment-success.php
+
+This update improves the booking bill presentation with:
+- EventSphere branded invoice header
+- Customer and invoice reference details
+- Event details in a clean information grid
+- Itemized venue, food, and booked service rows
+- Clear grand total and payment status
+- Booking reference / QR area
+- Responsive screen layout and A4 print styling
+
+Important:
+- No SQL schema or data changes are required for this visual update.
+- The matching SQL export is supplied separately and remains unchanged.
+- Existing booking quantities, food quantity x unit-price calculations, booking totals,
+  payment methods, and booking workflow are preserved.

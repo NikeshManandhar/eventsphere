@@ -518,7 +518,7 @@ $paymentMethod =
     🟢 eSewa
 </span>
 
-<?php elseif (in_array($paymentMethod, ['cash', 'cash / pay at venue'], true)): ?>
+<?php elseif ($paymentMethod === 'cash'): ?>
 
 <span class="method method-cash">
     💵 Cash
@@ -732,7 +732,7 @@ $hasFinalAmount = $finalAmount !== null && (float)$finalAmount >= 0;
         <small style="display:block;width:100%;margin-bottom:5px;">Final: <strong>Rs. <?= number_format((float)$finalAmount, 2) ?></strong></small>
     <?php endif; ?>
 
-    <?php if (in_array($paymentMethod, ['cash', 'cash / pay at venue'], true) && $paymentStatus === 'pending'): ?>
+    <?php if ($paymentMethod === 'cash' && $paymentStatus === 'pending'): ?>
         <form method="POST" action="confirm-cash.php" style="display:inline;">
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
             <input type="hidden" name="id" value="<?= (int)$row['id'] ?>">

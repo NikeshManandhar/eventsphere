@@ -25,7 +25,7 @@
 
                 <a href="<?= SITE_URL ?>about.php">About</a>
 
-                <a href="<?= SITE_URL ?>contact.php">Get in Touch</a>
+                <a href="<?= SITE_URL ?>contact.php">Contact</a>
 
             </div>
 
@@ -45,7 +45,7 @@
 
             <div>
 
-                <h3>Get in Touch</h3>
+                <h3>Contact</h3>
 
                 <p>Banepa, Kavre</p>
 
